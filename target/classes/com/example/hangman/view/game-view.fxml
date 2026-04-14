@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.hangman.controller.GameController"
+            prefHeight="680.0" prefWidth="1100.0">
+
+    <children>
+        <HBox spacing="30.0"
+              AnchorPane.topAnchor="20.0"
+              AnchorPane.bottomAnchor="20.0"
+              AnchorPane.leftAnchor="20.0"
+              AnchorPane.rightAnchor="20.0">
+
+            <children>
+                <VBox spacing="20.0" prefWidth="380.0" styleClass="left-panel">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="Hangman Pro" styleClass="title-label"/>
+                    <Label text="Guess the word before the rope tightens." styleClass="subtitle-label"/>
+
+                    <Pane fx:id="hangmanPane" prefWidth="320.0" prefHeight="320.0" styleClass="hangman-pane"/>
+
+                    <Label fx:id="statusLabel" text="Status: Playing" styleClass="status-label"/>
+                    <Label fx:id="triesLabel" text="Remaining Tries: 6" styleClass="info-label"/>
+                    <Label fx:id="guessedLettersLabel" text="Guessed Letters: -" styleClass="info-label"/>
+                    <Label fx:id="categoryLabel" text="Category: -" styleClass="info-label"/>
+                </VBox>
+
+                <VBox spacing="18.0" prefWidth="620.0" styleClass="right-panel">
+                    <padding>
+                        <Insets top="30" right="30" bottom="30" left="30"/>
+                    </padding>
+
+                    <Label text="Player Name" styleClass="field-label"/>
+                    <TextField fx:id="playerNameField" promptText="Enter player name" styleClass="input-field"/>
+
+                    <Label text="Difficulty" styleClass="field-label"/>
+                    <ChoiceBox fx:id="difficultyBox" prefWidth="220.0"/>
+
+                    <Button text="Start Game" onAction="#handleStartGame" styleClass="primary-button"/>
+
+                    <Label text="Secret Word" styleClass="field-label"/>
+                    <HBox fx:id="wordContainer" spacing="8.0" />
+
+                    <Label text="Keyboard" styleClass="field-label"/>
+
+                    <VBox spacing="10.0">
+                        <HBox fx:id="keyboardRow1" spacing="8.0"/>
+                        <HBox fx:id="keyboardRow2" spacing="8.0"/>
+                        <HBox fx:id="keyboardRow3" spacing="8.0"/>
+                    </VBox>
+
+                    <Button text="Restart" onAction="#handleRestart" styleClass="secondary-button"/>
+
+                    <Label fx:id="messageLabel"
+                           text="Welcome to Hangman Pro!"
+                           wrapText="true"
+                           styleClass="message-label"/>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>
